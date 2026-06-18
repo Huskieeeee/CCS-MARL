@@ -1,0 +1,16 @@
+README.md
+requirements.txt
+scripts/generate_virtual_data.py
+scripts/plot_results.py
+scripts/run_all.py
+data/README.md
+data/axis_definition.json
+data/key_results_medium.csv
+data/method_summary_20methods.csv
+figures/README.md
+docs/overall_storyline_and_design.md
+docs/work_storyline_detailed.md
+docs/repository_upload_guide.md
+.gitignore
+CITATION.cff
+LICENSE

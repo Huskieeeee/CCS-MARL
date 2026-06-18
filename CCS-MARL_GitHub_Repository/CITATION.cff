@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+title: "CCS-MARL: Construction Coordination with Scenario-aware Multi-Agent Reinforcement Learning"
+message: "If you use this repository, please cite the associated CCS-MARL manuscript."
+type: software
+authors:
+  - family-names: Liu
+    given-names: Lingcheng
+  - family-names: Zhang
+    given-names: Yichao
+repository-code: "https://github.com/Huskieeeee/CCS-MARL"
+license: "MIT"

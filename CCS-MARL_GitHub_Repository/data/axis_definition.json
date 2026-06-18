@@ -1,0 +1,198 @@
+{
+  "communication_axis": {
+    "no-comm": {
+      "label": "No-Comm",
+      "budget_bits": 0,
+      "comm_eff": 0.0,
+      "description": "No explicit message exchange. Agents rely on local observation and fixed priors."
+    },
+    "mean": {
+      "label": "Mean",
+      "budget_bits": 96,
+      "comm_eff": 0.32,
+      "description": "Weak communication. Agents only share compressed mean embeddings."
+    },
+    "commnet": {
+      "label": "CommNet",
+      "budget_bits": 512,
+      "comm_eff": 0.58,
+      "description": "Dense communication with shared hidden state averaging."
+    },
+    "tarmac": {
+      "label": "TarMAC",
+      "budget_bits": 1154,
+      "comm_eff": 0.72,
+      "description": "Targeted communication with learned addressing; upper-bound style."
+    },
+    "info-bottleneck": {
+      "label": "Info-Bottleneck",
+      "budget_bits": 288,
+      "comm_eff": 0.69,
+      "description": "Low-bandwidth communication with an information bottleneck penalty."
+    }
+  },
+  "trust_axis": {
+    "no-trust": {
+      "label": "No-Trust",
+      "trust_eff": 0.0,
+      "prop_eff": 0.0,
+      "description": "No explicit trust state; communication is not trust-gated."
+    },
+    "static": {
+      "label": "Static",
+      "trust_eff": 0.28,
+      "prop_eff": 0.0,
+      "description": "Trust exists but is fixed per dyad; no evidence accumulation."
+    },
+    "evidence-only": {
+      "label": "Evidence-only",
+      "trust_eff": 0.53,
+      "prop_eff": 0.0,
+      "description": "Trust is updated from inspection/rework evidence only."
+    },
+    "ccs": {
+      "label": "CCS",
+      "trust_eff": 0.67,
+      "prop_eff": 0.18,
+      "description": "Evidence-driven trust + propagation; trust gates messages and tool usage."
+    }
+  },
+  "anchors_medium": {
+    "no-comm+no-trust": {
+      "success": 0.494,
+      "makespan": 62.87,
+      "rework": 5.35,
+      "bits": 0
+    },
+    "mean+no-trust": {
+      "success": 0.551,
+      "makespan": 60.8,
+      "rework": 4.9,
+      "bits": 96
+    },
+    "commnet+no-trust": {
+      "success": 0.601,
+      "makespan": 58.6,
+      "rework": 4.1,
+      "bits": 512
+    },
+    "tarmac+no-trust": {
+      "success": 0.654,
+      "makespan": 56.9,
+      "rework": 3.55,
+      "bits": 1154
+    },
+    "info-bottleneck+no-trust": {
+      "success": 0.629,
+      "makespan": 57.4,
+      "rework": 3.88,
+      "bits": 288
+    },
+    "no-comm+static": {
+      "success": 0.566,
+      "makespan": 59.6,
+      "rework": 4.12,
+      "bits": 0
+    },
+    "mean+static": {
+      "success": 0.618,
+      "makespan": 57.9,
+      "rework": 3.58,
+      "bits": 96
+    },
+    "commnet+static": {
+      "success": 0.666,
+      "makespan": 55.8,
+      "rework": 2.98,
+      "bits": 512
+    },
+    "tarmac+static": {
+      "success": 0.711,
+      "makespan": 54.6,
+      "rework": 2.2,
+      "bits": 1154
+    },
+    "info-bottleneck+static": {
+      "success": 0.701,
+      "makespan": 54.8,
+      "rework": 2.28,
+      "bits": 288
+    },
+    "no-comm+evidence-only": {
+      "success": 0.621,
+      "makespan": 57.7,
+      "rework": 3.05,
+      "bits": 0
+    },
+    "mean+evidence-only": {
+      "success": 0.676,
+      "makespan": 55.7,
+      "rework": 2.31,
+      "bits": 96
+    },
+    "commnet+evidence-only": {
+      "success": 0.714,
+      "makespan": 54.1,
+      "rework": 1.88,
+      "bits": 512
+    },
+    "tarmac+evidence-only": {
+      "success": 0.748,
+      "makespan": 53.2,
+      "rework": 1.52,
+      "bits": 1154
+    },
+    "info-bottleneck+evidence-only": {
+      "success": 0.724,
+      "makespan": 53.8,
+      "rework": 1.73,
+      "bits": 288
+    },
+    "no-comm+ccs": {
+      "success": 0.646,
+      "makespan": 57.1,
+      "rework": 2.82,
+      "bits": 0
+    },
+    "mean+ccs": {
+      "success": 0.698,
+      "makespan": 55.2,
+      "rework": 1.94,
+      "bits": 96
+    },
+    "commnet+ccs": {
+      "success": 0.728,
+      "makespan": 54.0,
+      "rework": 1.62,
+      "bits": 512
+    },
+    "tarmac+ccs": {
+      "success": 0.761,
+      "makespan": 53.0,
+      "rework": 1.48,
+      "bits": 1154
+    },
+    "info-bottleneck+ccs": {
+      "success": 0.736,
+      "makespan": 53.31,
+      "rework": 1.48,
+      "bits": 288
+    }
+  },
+  "environment": {
+    "grid": [
+      5,
+      5
+    ],
+    "task_units": 25,
+    "process": "Build -> Inspect -> (Pass) Done / (Fail) Rework -> Inspect",
+    "agents": [
+      "H1",
+      "H2",
+      "H3",
+      "R1",
+      "R2",
+      "R3"
+    ]
+  }
+}
